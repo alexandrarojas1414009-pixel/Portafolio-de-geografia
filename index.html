@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- =====================================================================
+         TÍTULO DE LA PESTAÑA DEL NAVEGADOR
+    ====================================================================== -->
+    <title>ALEXANDER SANTOS // Portafolio</title>
+
+    <!-- Tipografías: Space Grotesk (Títulos), Inter (Cuerpo), JetBrains Mono (Etiquetas técnicas) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS para diseño responsivo y utilidades modernas -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind vinculada a nuestras variables CSS -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: 'var(--bg-primary)',
+                        carbon: 'var(--bg-secondary)',
+                        carbonLight: 'var(--bg-tertiary)',
+                        borderSubtle: 'var(--border-color)',
+                        curseDark: 'var(--accent-primary)',
+                        curseNeon: 'var(--accent-secondary)',
+                        steel: 'var(--accent-steel)',
+                        pure: 'var(--text-primary)',
+                        muted: 'var(--text-secondary)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =====================================================================
+           VARIABLES DE COLOR Y ESTÉTICA (INSPIRACIÓN: TOJI FUSHIGURO)
+        ====================================================================== */
+        :root {
+            /* Fondos principales: Negro obsidiana y gris carbón profundo */
+            --bg-primary: #070709;
+            --bg-secondary: #111216;
+            --bg-tertiary: #181A20;
+            
+            /* Bordes y líneas divisorias */
+            --border-color: #23252E;
+            --border-highlight: #383B4A;
+
+            /* Acentos primarios: Morado oscuro / Índigo (Maldición de Inventario) */
+            --accent-primary: #7B2CBF;
+            --accent-secondary: #9D4EDD;
+            --accent-glow: rgba(157, 78, 221, 0.25);
+
+            /* Acento metálico: Acero / Plata */
+            --accent-steel: #C0C6D4;
+            --steel-glow: rgba(192, 198, 212, 0.15);
+
+            /* Tipografía */
+            --text-primary: #F8F9FA;
+            --text-secondary: #9499A6;
+        }
+
+        /* Estilos base y scrollbar personalizada */
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* Efecto de vidrio oscuro (Glassmorphism) para Navbar */
+        .glass-nav {
+            background: rgba(7, 7, 9, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* Línea divisoria afilada tipo corte de katana */
+        .katana-slash {
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                var(--border-color) 15%,
+                var(--accent-steel) 50%,
+                var(--accent-secondary) 75%,
+                transparent 100%
+            );
+            opacity: 0.6;
+        }
+
+        /* Tarjetas tácticas con borde iluminado afilado al pasar el cursor */
+        .tactical-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tactical-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-steel));
+            transition: width 0.35s ease;
+            z-index: 20;
+        }
+
+        .tactical-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(157, 78, 221, 0.5);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.8), 0 0 20px -5px var(--accent-glow);
+        }
+
+        .tactical-card:hover::before {
+            width: 100%;
+        }
+
+        /* Botón principal con resplandor sutil */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #5A189A 100%);
+            border: 1px solid var(--accent-secondary);
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px -4px var(--accent-glow);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+            box-shadow: 0 6px 25px -2px rgba(157, 78, 221, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Botón secundario estilo acero */
+        .btn-steel {
+            background-color: transparent;
+            border: 1px solid var(--border-highlight);
+            color: var(--accent-steel);
+            transition: all 0.25s ease;
+        }
+
+        .btn-steel:hover {
+            border-color: var(--accent-steel);
+            background-color: var(--steel-glow);
+            color: var(--text-primary);
+        }
+
+        /* Fondo sutil de cuadrícula táctica */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(35, 37, 46, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(35, 37, 46, 0.25) 1px, transparent 1px);
+        }
+
+        /* Animación suave para el emblema geométrico del Hero */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.65; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.03); }
+        }
+        .animate-curse-aura {
+            animation: pulseGlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-grid-pattern selection:bg-curseDark selection:text-pure">
+
+    <!-- =====================================================================
+         1. BARRA DE NAVEGACIÓN FIJA (NAVBAR)
+    ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            
+            <!-- LOGO / IDENTIFICADOR -->
+            <a href="#inicio" class="flex items-center gap-2.5 group">
+                <span class="w-2.5 h-2.5 bg-curseNeon rotate-45 group-hover:rotate-90 transition-transform duration-300 shadow-[0_0_10px_#9D4EDD]"></span>
+                <span class="font-display font-bold text-lg tracking-wider text-pure">
+                    ALEXANDER<span class="text-curseNeon">//</span>SANTOS
+                </span>
+            </a>
+
+            <!-- ENLACES DE NAVEGACIÓN DESKTOP -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                <a href="#inicio" class="hover:text-pure transition-colors">Inicio</a>
+                <a href="#sobre-mi" class="hover:text-pure transition-colors">Sobre Mí</a>
+                <a href="#proyectos" class="hover:text-pure transition-colors">Proyectos</a>
+                <a href="#conclusion" class="px-4 py-1.5 rounded border border-borderSubtle text-steel hover:border-curseNeon hover:text-pure transition-all font-mono text-xs">
+                    CONCLUSIÓN
+                </a>
+            </nav>
+
+            <!-- BOTÓN MENÚ MÓVIL -->
+            <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2 text-steel hover:text-pure focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- MENÚ DESPLEGABLE MÓVIL -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon border-b border-borderSubtle px-6 py-5 space-y-4">
+            <a href="#inicio" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Inicio</a>
+            <a href="#sobre-mi" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Sobre Mí</a>
+            <a href="#proyectos" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Proyectos</a>
+            <a href="#conclusion" class="block text-sm font-mono text-curseNeon hover:text-pure mobile-link pt-2 border-t border-borderSubtle">
+                // Conclusión
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =====================================================================
+             2. SECCIÓN HERO DE IMPACTO
+        ====================================================================== -->
+        <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+            <!-- Resplandor ambiental morado sutil en el fondo -->
+            <div class="absolute top-1/4 -left-32 w-96 h-96 bg-curseDark/20 rounded-full blur-[130px] pointer-events-none"></div>
+            <div class="absolute bottom-10 right-0 w-80 h-80 bg-steel/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+            <div class="max-w-6xl mx-auto px-5 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- COLUMNA IZQUIERDA: TEXTO PRINCIPAL -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- ETIQUETA TÉCNICA SUPERIOR -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded bg-carbon border border-borderSubtle">
+                        <span class="w-2 h-2 rounded-full bg-curseNeon animate-pulse"></span>
+                        <span class="font-mono text-xs tracking-widest text-steel uppercase">
+                            [ PORTAFOLIO ACADÉMICO // GEOGRAFÍA ]
+                        </span>
+                    </div>
+
+                    <!-- TÍTULO DOMINANTE -->
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] text-pure">
+                        SOY <span class="text-transparent bg-clip-text bg-gradient-to-r from-pure via-steel to-curseNeon">ALEXANDER SANTOS</span>
+                    </h1>
+
+                    <!-- SUBTÍTULO PROFESIONAL -->
+                    <p class="text-lg sm:text-xl text-muted max-w-2xl leading-relaxed font-light">
+                        Recopilación de trabajos, análisis y proyectos de Geografía, desarrollados con disciplina, precisión y determinación. Cada trabajo refleja conocimiento, estrategia y una búsqueda constante de superación.
+                    </p>
+
+                    <!-- BOTONES DE ACCIÓN -->
+                    <div class="pt-4 flex flex-wrap items-center gap-4">
+                        <a href="#proyectos" class="btn-primary px-7 py-3.5 rounded font-medium text-sm tracking-wide inline-flex items-center gap-2">
+                            <span>Ver Proyectos</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#conclusion" class="btn-steel px-7 py-3.5 rounded font-medium text-sm tracking-wide">
+                            Leer Conclusión
+                        </a>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: ELEMENTO VISUAL ABSTRACTO (INSPIRACIÓN TOJI FUSHIGURO) -->
+                <div class="lg:col-span-5 flex justify-center items-center relative">
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+                        <!-- Halo exterior morado -->
+                        <div class="absolute inset-0 rounded-full border border-curseNeon/30 animate-curse-aura"></div>
+                        <div class="absolute inset-4 rounded-full border border-dashed border-steel/25"></div>
+                        
+                        <!-- Tarjeta geométrica central estilo sello/artefacto -->
+                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 bg-carbon/90 border border-borderSubtle rounded-lg rotate-45 flex items-center justify-center shadow-[0_0_50px_rgba(123,44,191,0.2)] backdrop-blur-md">
+                            <!-- Corte diagonal metálico -->
+                            <div class="absolute w-[135%] h-[1px] bg-gradient-to-r from-transparent via-steel to-transparent -rotate-45"></div>
+                            <div class="absolute w-[135%] h-[1px] bg-gradient-to-r from-transparent via-curseNeon to-transparent rotate-45"></div>
+                            
+                            <!-- Núcleo interior -->
+                            <div class="-rotate-45 text-center p-4">
+                                <svg class="w-12 h-12 mx-auto mb-2 text-steel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                                    <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+                                    <circle cx="12" cy="12" r="2.5" class="fill-curseNeon stroke-curseNeon"></circle>
+                                </svg>
+                                <span class="font-mono text-[11px] tracking-[0.2em] text-curseNeon block uppercase">Enfoque</span>
+                                <span class="font-display font-bold text-sm tracking-wider text-pure">PRECISIÓN PURA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LÍNEA DIVISORIA AFILADA -->
+        <div class="katana-slash max-w-6xl mx-auto"></div>
+
+        <!-- =====================================================================
+             3. SECCIÓN "SOBRE MÍ"
+        ====================================================================== -->
+        <section id="sobre-mi" class="py-24 relative">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                
+                <!-- ENCABEZADO DE SECCIÓN -->
+                <div class="mb-10">
+                    <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block mb-2">// 01. PERFIL PERSONAL</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pure tracking-tight">Sobre Mí</h2>
+                </div>
+
+                <!-- TARJETA PRINCIPAL DE PRESENTACIÓN -->
+                <div class="tactical-card rounded-lg p-8 sm:p-10 max-w-4xl">
+                    <p class="text-pure/95 leading-relaxed text-lg sm:text-xl font-normal">
+                        Soy una persona responsable, dedicada y con ganas de superarme. Me gusta aprender cosas nuevas, especialmente sobre tecnología e informática. Me considero alguien perseverante, con metas claras y dispuesto a seguir creciendo tanto personal como profesionalmente.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- LÍNEA DIVISORIA AFILADA -->
+        <div class="katana-slash max-w-6xl mx-auto"></div>
+
+        <!-- =====================================================================
+             4. SECCIÓN "PROYECTOS" (EVIDENCIAS DE GEOGRAFÍA)
+        ====================================================================== -->
+        <section id="proyectos" class="py-24 relative">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                
+                <!-- ENCABEZADO DE SECCIÓN -->
+                <div class="mb-14">
+                    <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block mb-2">// 02. EVIDENCIAS Y TRABAJOS</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pure tracking-tight">Proyectos Destacados</h2>
+                </div>
+
+                <!-- CUADRÍCULA DE 2 PROYECTOS -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    <!-- ==================== PROYECTO 1 ==================== -->
+                    <article class="tactical-card rounded-lg overflow-hidden flex flex-col">
+                        <!-- Contenedor de Imagen 1 (Guarda tu foto como proyecto1.jpg en la misma carpeta) -->
+                        <div class="h-64 bg-obsidian border-b border-borderSubtle relative overflow-hidden group flex items-center justify-center">
+                            <img 
+                                src="Linea.jpg" 
+                                alt="Guía de Debate: Comunidades y Economía" 
+                                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <!-- Respaldo visual si aún no se vincula la imagen local -->
+                            <div class="hidden absolute inset-0 bg-gradient-to-tr from-curseDark/25 via-obsidian to-steel/10 flex-col items-center justify-center text-center p-6">
+                                <span class="font-mono text-xs text-curseNeon block mb-1"> Debate.jpg</span>
+                                <span class="font-display text-sm text-steel">Hoja de Preparación para Debate: Comunidades y Economía</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-curseNeon">PROYECTO // 01</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-obsidian text-steel font-mono text-[11px] border border-borderSubtle">Debate & Argumentación</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-pure mb-3">
+                                    Guía de Debate: Comunidades y Economía
+                                </h3>
+                                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                    Página de apoyo y preparación para el debate de práctica sobre bosques y biodiversidad. Estructura los argumentos clave del rol de comunidades y economía, defendiendo el turismo regulado como aliado de la conservación mediante un mensaje central, datos de respaldo y discurso de apertura.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- ==================== PROYECTO 2 ==================== -->
+                    <article class="tactical-card rounded-lg overflow-hidden flex flex-col">
+                        <!-- Contenedor de Imagen 2 (Guarda tu imagen como proyecto2.png en la misma carpeta) -->
+                        <div class="h-64 bg-obsidian border-b border-borderSubtle relative overflow-hidden group flex items-center justify-center">
+                            <img 
+                                src="Debate.jpg" 
+                                alt="Línea de Tiempo: Historia del Canal de Panamá" 
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+                            <!-- Respaldo visual si aún no se vincula la imagen local -->
+                            <div class="hidden absolute inset-0 bg-gradient-to-bl from-curseDark/25 via-obsidian to-steel/10 flex-col items-center justify-center text-center p-6">
+                                <span class="font-mono text-xs text-curseNeon block mb-1">[ IMAGEN: proyecto2.png ]</span>
+                                <span class="font-display text-sm text-steel">Línea de Tiempo: Historia del Canal de Panamá (1534 - 1903)</span>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="font-mono text-xs text-curseNeon">PROYECTO // 02</span>
+                                    <span class="px-2.5 py-0.5 rounded bg-obsidian text-steel font-mono text-[11px] border border-borderSubtle">Historia & Cartografía</span>
+                                </div>
+                                <h3 class="font-display text-xl sm:text-2xl font-bold text-pure mb-3">
+                                    Línea de Tiempo: Historia del Canal de Panamá
+                                </h3>
+                                <p class="text-sm sm:text-base text-muted leading-relaxed">
+                                    Infografía cronológica sobre los hitos fundamentales de la ruta interoceánica: desde los primeros estudios ordenados por Carlos I en 1534 y la inauguración del Ferrocarril de Panamá en 1855, hasta el intento francés liderado por Ferdinand de Lesseps en 1880 y la separación de 1903 con la firma del Tratado Hay-Bunau-Varilla.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LÍNEA DIVISORIA AFILADA -->
+        <div class="katana-slash max-w-6xl mx-auto"></div>
+
+        <!-- =====================================================================
+             5. SECCIÓN "CONCLUSIÓN"
+        ====================================================================== -->
+        <section id="conclusion" class="py-24 relative">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                
+                <!-- ENCABEZADO DE SECCIÓN -->
+                <div class="mb-10">
+                    <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block mb-2">// 03. REFLEXIÓN FINAL</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pure tracking-tight">Conclusión</h2>
+                </div>
+
+                <!-- TARJETA DE CONCLUSIÓN -->
+                <div class="tactical-card rounded-lg p-8 sm:p-10 max-w-4xl relative overflow-hidden">
+                    <!-- Acento decorativo lateral morado -->
+                    <div class="absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b from-curseNeon via-curseDark to-steel"></div>
+
+                    <div class="space-y-4 text-pure/95 leading-relaxed text-lg sm:text-xl font-normal">
+                        <p>
+                            En la materia de Geografía aprendí mucho sobre la historia, el territorio y los artículos fundamentales de Panamá, comprendiendo mejor el valor estratégico, legal y cultural de nuestro país.
+                        </p>
+                        <p class="text-muted text-base sm:text-lg">
+                            Sin embargo, lo que más disfruté de todo el curso fueron los debates, ya que me permitieron investigar a fondo, defender mis argumentos con criterio y desarrollar mayor seguridad al expresarme frente a los demás.
+                        </p>
+                    </div>
+
+                    <!-- Sello de cierre limpio -->
+                    <div class="mt-8 pt-5 border-t border-borderSubtle flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2 h-2 rounded-full bg-curseNeon"></span>
+                            <span class="font-mono text-xs text-steel uppercase tracking-wider">Portafolio Completado // Geografía</span>
+                        </div>
+                        <span class="font-display font-bold text-sm text-pure tracking-wide">Alexander Santos</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         6. FOOTER MINIMALISTA
+    ====================================================================== -->
+    <footer class="border-t border-borderSubtle bg-obsidian py-8">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+            <div>
+                <span class="text-pure font-bold">ALEXANDER SANTOS</span> &copy; <span id="current-year"></span> // Portafolio Personal.
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-curseNeon"></span>
+                <span>ESTÉTICA OSCURA // PRECISIÓN ABSOLUTA</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LIMPIO PARA MENÚ MÓVIL Y AÑO ACTUAL
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Actualizar año automáticamente en el Footer
+            const yearSpan = document.getElementById('current-year');
+            if (yearSpan) {
+                yearSpan.textContent = new Date().getFullYear();
+            }
+
+            // Control del menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('menu-icon-open');
+            const iconClose = document.getElementById('menu-icon-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    mobileMenu.classList.toggle('hidden');
+                    iconOpen.classList.toggle('hidden', isHidden);
+                    iconClose.classList.toggle('hidden', !isHidden);
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        iconOpen.classList.remove('hidden');
+                        iconClose.classList.add('hidden');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
