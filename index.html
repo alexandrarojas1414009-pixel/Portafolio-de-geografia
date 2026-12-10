@@ -194,7 +194,7 @@
 <body class="bg-grid-pattern selection:bg-curseDark selection:text-pure">
 
     <!-- =====================================================================
-         1. BARRA DE NAVEGACIÓN FIJA (NAVBAR)
+1. BARRA DE NAVEGACIÓN FIJA (NAVBAR)
     ====================================================================== -->
     <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
@@ -210,7 +210,7 @@
             <!-- ENLACES DE NAVEGACIÓN DESKTOP -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
                 <a href="#inicio" class="hover:text-pure transition-colors">Inicio</a>
-                <a href="#sobre-mi" class="hover:text-pure transition-colors">Sobre Mí</a>
+                <a href="#integrantes" class="hover:text-pure transition-colors">Integrantes</a>
                 <a href="#proyectos" class="hover:text-pure transition-colors">Proyectos</a>
                 <a href="#conclusion" class="px-4 py-1.5 rounded border border-borderSubtle text-steel hover:border-curseNeon hover:text-pure transition-all font-mono text-xs">
                     CONCLUSIÓN
@@ -229,7 +229,7 @@
         <!-- MENÚ DESPLEGABLE MÓVIL -->
         <div id="mobile-menu" class="hidden md:hidden bg-carbon border-b border-borderSubtle px-6 py-5 space-y-4">
             <a href="#inicio" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Inicio</a>
-            <a href="#sobre-mi" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Sobre Mí</a>
+            <a href="#integrantes" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Integrantes</a>
             <a href="#proyectos" class="block text-sm font-medium text-muted hover:text-pure mobile-link">Proyectos</a>
             <a href="#conclusion" class="block text-sm font-mono text-curseNeon hover:text-pure mobile-link pt-2 border-t border-borderSubtle">
                 // Conclusión
@@ -239,7 +239,7 @@
 
     <main>
         <!-- =====================================================================
-             2. SECCIÓN HERO DE IMPACTO
+2. SECCIÓN HERO DE IMPACTO
         ====================================================================== -->
         <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
             <!-- Resplandor ambiental morado sutil en el fondo -->
@@ -315,22 +315,75 @@
         <div class="katana-slash max-w-6xl mx-auto"></div>
 
         <!-- =====================================================================
-             3. SECCIÓN "SOBRE MÍ"
+3. SECCIÓN "INTEGRANTES" (SOBRE MÍ POR INTEGRANTE)
         ====================================================================== -->
-        <section id="sobre-mi" class="py-24 relative">
+        <section id="integrantes" class="py-24 relative">
             <div class="max-w-6xl mx-auto px-5 sm:px-8">
                 
                 <!-- ENCABEZADO DE SECCIÓN -->
-                <div class="mb-10">
-                    <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block mb-2">// 01. PERFIL PERSONAL</span>
-                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pure tracking-tight">Sobre Mí</h2>
+                <div class="mb-12">
+                    <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block mb-2">// 01. EQUIPO DE TRABAJO</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-pure tracking-tight">Integrantes</h2>
                 </div>
 
-                <!-- TARJETA PRINCIPAL DE PRESENTACIÓN -->
-                <div class="tactical-card rounded-lg p-8 sm:p-10 max-w-4xl">
-                    <p class="text-pure/95 leading-relaxed text-lg sm:text-xl font-normal">
-                        Soy una persona responsable, dedicada y con ganas de superarme. Me gusta aprender cosas nuevas, especialmente sobre tecnología e informática. Me considero alguien perseverante, con metas claras y dispuesto a seguir creciendo tanto personal como profesionalmente.
-                    </p>
+                <!-- LISTA DE INTEGRANTES (1 AL 3) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- INTEGRANTE 1: ALEXANDER SANTOS -->
+                    <div class="tactical-card rounded-lg p-7 sm:p-8 md:col-span-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-borderSubtle">
+                            <div>
+                                <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block">INTEGRANTE // 01</span>
+                                <h3 class="font-display text-2xl font-bold text-pure mt-0.5">Alexander Santos</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded bg-obsidian text-steel font-mono text-xs border border-borderSubtle">Sobre Mí</span>
+                        </div>
+                        <p class="text-pure/95 leading-relaxed text-base sm:text-lg font-normal">
+                            Soy una persona responsable, dedicada y con ganas de superarme. Me gusta aprender cosas nuevas, especialmente sobre tecnología e informática. Me considero alguien perseverante, con metas claras y dispuesto a seguir creciendo tanto personal como profesionalmente.
+                        </p>
+                    </div>
+
+                    <!-- INTEGRANTE 2: MIA NEWMAN -->
+                    <div class="tactical-card rounded-lg p-7 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-borderSubtle">
+                            <div>
+                                <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block">INTEGRANTE // 02</span>
+                                <h3 class="font-display text-xl font-bold text-pure mt-0.5">Mia Newman</h3>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded bg-obsidian text-steel font-mono text-[11px] border border-borderSubtle">Sobre Mí</span>
+                        </div>
+                        <div class="space-y-4 text-pure/95 leading-relaxed text-sm sm:text-base font-normal">
+                            <p>
+                                Me enfoco en lo que construyo, en el criterio con el que tomo decisiones y en mantener el control de cada paso sin improvisaciones vacías. No me interesa pasar desapercibida ni seguir el ritmo de cualquiera: avanzo con determinación, disciplina y claridad sobre mis objetivos.
+                            </p>
+                            <p>
+                                Fuera del trabajo y el estudio, valoro los espacios propios que recargan energía: entrenar en el gimnasio, escuchar buena música, seguir series y disfrutar un buen sushi. El morado es mi color de referencia, tanto por identidad como por estética.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- INTEGRANTE 3: TOMAS DÍAZ -->
+                    <div class="tactical-card rounded-lg p-7 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-borderSubtle">
+                            <div>
+                                <span class="font-mono text-xs text-curseNeon tracking-widest uppercase block">INTEGRANTE // 03</span>
+                                <h3 class="font-display text-xl font-bold text-pure mt-0.5">Tomas Díaz</h3>
+                            </div>
+                            <span class="px-2.5 py-0.5 rounded bg-obsidian text-steel font-mono text-[11px] border border-borderSubtle">Sobre Mí</span>
+                        </div>
+                        <div class="space-y-4 text-pure/95 leading-relaxed text-sm sm:text-base font-normal">
+                            <p>
+                                Tengo 19 años y soy de Panamá. Actualmente estudio el Técnico Superior en Ciberseguridad en el ITSE, un camino que elegí porque siempre me ha llamado la atención entender cómo funcionan las cosas por dentro, analizar problemas con calma y encontrarles soluciones prácticas.
+                            </p>
+                            <p>
+                                Me considero una persona curiosa, constante y comprometida con lo que hago. No me conformo con quedarme solo en la teoría: me gusta experimentar, probar hasta que las cosas funcionen y aprender tanto de los aciertos como de los errores. Además, valoro mucho el trabajo en equipo y el crecimiento continuo, por lo que también dedico tiempo a perfeccionar mi inglés en el CEL-UTP para abrirme a más oportunidades y retos.
+                            </p>
+                            <p>
+                                Más allá de los estudios y la tecnología, soy alguien tranquilo que disfruta los momentos simples. Me gusta pasar tiempo en pareja, ir al cine a ver buenos estrenos y desconectar jugando en mi PS5 o en PC, donde encuentro tanto entretenimiento como una forma de compartir con amigos y mantener la mente ágil.
+                            </p>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -340,7 +393,7 @@
         <div class="katana-slash max-w-6xl mx-auto"></div>
 
         <!-- =====================================================================
-             4. SECCIÓN "PROYECTOS" (EVIDENCIAS DE GEOGRAFÍA)
+4. SECCIÓN "PROYECTOS" (EVIDENCIAS DE GEOGRAFÍA)
         ====================================================================== -->
         <section id="proyectos" class="py-24 relative">
             <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -428,7 +481,7 @@
         <div class="katana-slash max-w-6xl mx-auto"></div>
 
         <!-- =====================================================================
-             5. SECCIÓN "CONCLUSIÓN"
+5. SECCIÓN "CONCLUSIÓN"
         ====================================================================== -->
         <section id="conclusion" class="py-24 relative">
             <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -468,7 +521,7 @@
     </main>
 
     <!-- =====================================================================
-         6. FOOTER MINIMALISTA
+6. FOOTER MINIMALISTA
     ====================================================================== -->
     <footer class="border-t border-borderSubtle bg-obsidian py-8">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
